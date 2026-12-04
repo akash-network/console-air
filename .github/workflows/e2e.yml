@@ -42,7 +42,8 @@ jobs:
     # still happens on push to main and via workflow_dispatch. Also skipped on
     # PRs that touch no app code (the `changes` gate above).
     if: needs.changes.outputs.run == 'true' && (github.event_name != 'pull_request' || github.event.pull_request.head.repo.full_name == github.repository)
-    runs-on: ubuntu-latest
+    # Pinned until @playwright/test is on 1.61 or later, the first version that installs chromium on ubuntu-26.04 (ubuntu-latest since 2026-11-16).
+    runs-on: ubuntu-24.04
     timeout-minutes: 60
     env:
       NETWORK_ID: sandbox
